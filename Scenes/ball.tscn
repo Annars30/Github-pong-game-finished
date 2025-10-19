@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://buiml3c6t4bjc"]
+
+[ext_resource type="Texture2D" uid="uid://c7rgg85qlvsdo" path="res://assets/ball.png" id="1_d60mj"]
+[ext_resource type="Script" uid="uid://cx6xp7otevx6k" path="res://scripts/ball.gd" id="1_ij5cq"]
+[ext_resource type="AudioStream" uid="uid://cpa4yybwslqe2" path="res://assets/music/Ball_hit.wav" id="3_376qj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
+radius = 28.01785
+
+[node name="Ball" type="CharacterBody2D"]
+script = ExtResource("1_ij5cq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0.9999962)
+scale = Vector2(0.03795811, 0.03795812)
+texture = ExtResource("1_d60mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ij5cq")
+
+[node name="BallHitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_376qj")
+bus = &"SFX"
